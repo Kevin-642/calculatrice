@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'calculator_controller.dart';
 import 'calculator_preferences.dart';
 import 'movember_campaign.dart';
+import 'movember_launch_gate.dart';
 
 void main() {
   runApp(const CalculatorApp());
@@ -26,7 +27,10 @@ class CalculatorApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const MovemberCampaign(child: CalculatorScreen()),
+      home: MovemberLaunchGate(
+        enabled: const bool.fromEnvironment('MOVEMBER_ENABLED', defaultValue: true),
+        child: const MovemberCampaign(child: CalculatorScreen()),
+      ),
     );
   }
 }
