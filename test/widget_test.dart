@@ -68,7 +68,7 @@ void main() {
 
   testWidgets('calculates a basic sum', (WidgetTester tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
-    await tester.pumpWidget(const CalculatorApp());
+    await tester.pumpWidget(const CalculatorApp(christmasEnabled: false));
 
     await tester.tap(find.text('2'));
     await tester.tap(find.text('+'));
@@ -95,7 +95,7 @@ void main() {
     WidgetTester tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
-    await tester.pumpWidget(const CalculatorApp());
+    await tester.pumpWidget(const CalculatorApp(christmasEnabled: false));
 
     expect(find.text('INITIALISATION STELLAIRE'), findsOneWidget);
     await tester.pump();
@@ -112,7 +112,7 @@ void main() {
     WidgetTester tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
-    await tester.pumpWidget(const CalculatorApp());
+    await tester.pumpWidget(const CalculatorApp(christmasEnabled: false));
 
     await tester.tap(find.text('2'));
     await tester.tap(find.text('+'));
@@ -130,7 +130,7 @@ void main() {
 
   testWidgets('recovers cleanly after an error', (WidgetTester tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
-    await tester.pumpWidget(const CalculatorApp());
+    await tester.pumpWidget(const CalculatorApp(christmasEnabled: false));
 
     await tester.tap(find.text('9'));
     await tester.tap(find.text('/'));
@@ -153,7 +153,7 @@ void main() {
     WidgetTester tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(844, 390));
-    await tester.pumpWidget(const CalculatorApp());
+    await tester.pumpWidget(const CalculatorApp(christmasEnabled: false));
     await tester.pump(const Duration(seconds: 1));
 
     await tester.ensureVisible(find.text('Grapheur'));
@@ -179,7 +179,7 @@ void main() {
     WidgetTester tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
-    await tester.pumpWidget(const CalculatorApp());
+    await tester.pumpWidget(const CalculatorApp(christmasEnabled: false));
     await tester.pump(const Duration(seconds: 1));
 
     final historyTitle = find.text('Historique');

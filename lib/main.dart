@@ -6,14 +6,16 @@ import 'package:flutter/services.dart';
 import 'calculator_controller.dart';
 import 'calculator_preferences.dart';
 import 'movember_campaign.dart';
-import 'movember_launch_gate.dart';
+import 'christmas_launch_gate.dart';
 
 void main() {
   runApp(const CalculatorApp());
 }
 
 class CalculatorApp extends StatelessWidget {
-  const CalculatorApp({super.key});
+  const CalculatorApp({super.key, this.christmasEnabled = true});
+
+  final bool christmasEnabled;
 
   @override
   Widget build(BuildContext context) {
@@ -27,8 +29,8 @@ class CalculatorApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: MovemberLaunchGate(
-        enabled: const bool.fromEnvironment('MOVEMBER_ENABLED', defaultValue: true),
+      home: ChristmasLaunchGate(
+        enabled: christmasEnabled,
         child: const MovemberCampaign(child: CalculatorScreen()),
       ),
     );
@@ -1043,14 +1045,10 @@ class _Header extends StatelessWidget {
             ),
             clipBehavior: Clip.antiAlias,
             child: Image.asset(
-              MovemberScope.of(context)
-                  ? movemberAsset
-                  : 'assets/brand/logo.png',
+              'assets/brand/logo.png',
               cacheWidth: 144,
               fit: BoxFit.cover,
-              semanticLabel: MovemberScope.of(context)
-                  ? 'Planète moustachue Movember'
-                  : 'Calculatrice Cosmique',
+              semanticLabel: 'Calculatrice Cosmique',
             ),
           ),
           const SizedBox(width: 10),

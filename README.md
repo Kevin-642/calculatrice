@@ -31,6 +31,54 @@ l’application Android publiée.
 
 ## Developpement
 
+### Accueil de Noël
+
+L’accueil de Noël apparaît du 1er au 31 décembre inclus, chaque année, selon
+la date locale du téléphone. Le calendrier est réévalué à minuit et au retour
+d’arrière-plan ; l’accueil habituel revient le 1er janvier. Les boutons Fermer,
+Continuer et le retour Android ferment le message pour la session en cours.
+Un nouveau lancement en décembre permet de le revoir.
+
+Preview hors saison :
+
+```powershell
+flutter run --dart-define=CHRISTMAS_PREVIEW=true
+```
+
+Ne pas ajouter ce paramètre à une compilation destinée à la publication.
+Le comportement normal ne nécessite aucun paramètre.
+
+Audit ciblé Noël (7 décembre 2026) :
+
+- Application Flutter en français ; aucun catalogue de traduction supplémentaire.
+- Réutilisation du thème sombre/or et de l’accueil calculatrice existants ; le
+  composant saisonnier reprend le principe de surveillance du calendrier Movember.
+- Illustration validée convertie sans recadrage en `assets/brand/christmas_cosmic.webp` :
+  1254 × 1254, qualité 85, 375 494 octets contre 2 805 764 octets en PNG (−86,6 %).
+- Image chargée uniquement pendant l’affichage du message ; pas de réseau,
+  d’animation supplémentaire ni d’attente imposée. L’état du calculateur reste
+  monté et ses animations sont suspendues derrière le message. Le temps de
+  démarrage n’a pas fait l’objet d’une mesure sur appareil physique.
+- Suppression préalable de `movember_2026.png` conservée : déclaration d’asset
+  retirée et logo habituel utilisé dans l’en-tête. Ancienne carte Movember conservée.
+- Moteur, contrôleur, persistance, permissions, SDK et services non modifiés.
+  Android : minSdk 24, targetSdk/compileSdk 36 ; aucun service ni permission
+  sensible dans le manifeste principal. Aucune migration réglementaire nécessaire
+  pour cette modification d’interface ; aucune échéance réglementaire invoquée.
+- Déclarations Play Console / Data Safety non consultées et aucune publication
+  effectuée. Cette vérification ciblée ne constitue pas un audit complet Play.
+- Analyse Flutter sans problème et 36 tests réussis, dont limites calendaires,
+  changement d’année, reprise, preview, fermeture et formats portrait/paysage/tablette.
+- Compilation `flutter build apk --debug --no-pub` réussie :
+  `build/app/outputs/flutter-apk/app-debug.apk` (application de test `.dev`).
+  Livraison de Noël : version `1.2.3+7`. AAB de production généré avec
+  `flutter build appbundle --release --no-pub`, sans `CHRISTMAS_PREVIEW`, dans
+  `build/app/outputs/bundle/release/app-release.aab`.
+  La création de cet artefact ne constitue pas une publication sur Google Play.
+  Vérification du 8 décembre 2026 : signature validée par `jarsigner -verify`
+  et illustration WebP présente dans le bundle. Taille : 41 552 868 octets.
+  SHA-256 : `73996a737c71445047a413329807e6911a4ac12e28b583b205a78525fac6f887`.
+
 ```powershell
 flutter pub get
 flutter analyze
