@@ -71,13 +71,13 @@ Audit ciblé Noël (7 décembre 2026) :
   changement d’année, reprise, preview, fermeture et formats portrait/paysage/tablette.
 - Compilation `flutter build apk --debug --no-pub` réussie :
   `build/app/outputs/flutter-apk/app-debug.apk` (application de test `.dev`).
-  Livraison de Noël : version `1.2.3+7`. AAB de production généré avec
+  Livraison de Noël : version `1.2.3+8` (code 7 déjà utilisé sur Google Play). AAB de production généré avec
   `flutter build appbundle --release --no-pub`, sans `CHRISTMAS_PREVIEW`, dans
   `build/app/outputs/bundle/release/app-release.aab`.
   La création de cet artefact ne constitue pas une publication sur Google Play.
-  Vérification du 8 décembre 2026 : signature validée par `jarsigner -verify`
-  et illustration WebP présente dans le bundle. Taille : 41 552 868 octets.
-  SHA-256 : `73996a737c71445047a413329807e6911a4ac12e28b583b205a78525fac6f887`.
+  Vérification du 13 décembre 2026 : signature validée par `jarsigner -verify`
+  et code 8 confirmé dans le manifeste de production. Taille : 41 552 867 octets.
+  SHA-256 : `ff25daa4c279a3ec1bfdd01eb3a6c5102af0a55ac3b6d30df96ff351ab273419`.
 
 ```powershell
 flutter pub get
